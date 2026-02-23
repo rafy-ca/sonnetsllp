@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ company_name }}{% endblock %}</title>
+  <meta name="description" content="Sonnets Consultancy LLP provides tax, compliance, audit, and virtual CFO services for modern businesses." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('home') }}">Sonnets Consultancy LLP</a>
+      <nav>
+        <a href="{{ url_for('home') }}#services">Services</a>
+        <a href="{{ url_for('home') }}#partners">Partners</a>
+        <a href="{{ url_for('home') }}#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <section class="container flashes">
+        {% for category, message in messages %}
+          <p class="flash flash-{{ category }}">{{ message }}</p>
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>Sonnets Consultancy LLP</strong><br/>Trusted finance and compliance partner for growing businesses.</p>
+      <p>Email: connect@sonnetsllp.com<br/>Phone: +91-90000-00000</p>
+    </div>
+  </footer>
+</body>
+</html>

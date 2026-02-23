@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ service.title }} | Sonnets Consultancy LLP{% endblock %}
+
+{% block content %}
+<section class="section service-hero">
+  <div class="container narrow">
+    <p class="eyebrow">Service Offering</p>
+    <h1>{{ service.title }}</h1>
+    <p class="subtitle">{{ service.description }}</p>
+    <p class="muted">{{ service.highlights }}</p>
+    <p><a href="{{ url_for('home') }}#services">← Back to all services</a></p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container narrow">
+    <h2>Request this service</h2>
+    <p>Share your objectives and current stage. Our team will respond with a scope and timeline.</p>
+    <form class="form-panel" action="{{ url_for('service_inquiry', slug=slug) }}" method="post">
+      <label>Name*<input name="name" required /></label>
+      <label>Email*<input type="email" name="email" required /></label>
+      <label>Phone<input name="phone" /></label>
+      <label>Company<input name="company" /></label>
+      <label>Project requirement*<textarea name="message" rows="5" required></textarea></label>
+      <button type="submit" class="btn-primary">Send Service Inquiry</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
