@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Sonnets Consultancy LLP | Strategic Finance & Compliance{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Advisory • Compliance • Growth</p>
+      <h1>Finance, tax, and compliance consulting designed for ambitious businesses.</h1>
+      <p class="subtitle">We combine practical expertise with responsive execution so founders and management teams can focus on growth while we take care of structure, compliance, and reporting.</p>
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+    </div>
+    <aside class="hero-card">
+      <h3>Why Sonnets?</h3>
+      <ul>
+        <li>Dedicated relationship partner for each client</li>
+        <li>Clear deliverables and turnaround timelines</li>
+        <li>Support across tax, secretarial, and finance ops</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="cards">
+      {% for slug, service in services.items() %}
+      <article class="card">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.summary }}</p>
+        <p class="muted">{{ service.highlights }}</p>
+        <a class="link-btn" href="{{ url_for('service_page', slug=slug) }}">Explore service →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="partners">
+  <div class="container">
+    <h2>Partners</h2>
+    <div class="cards">
+      {% for partner in partners %}
+      <article class="card">
+        <h3>{{ partner.name }}</h3>
+        <p class="muted">{{ partner.role }}</p>
+        <p>{{ partner.bio }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <h2>Contact Us</h2>
+      <p>Tell us about your requirement and we will get back to you with the right engagement model.</p>
+    </div>
+    <form class="form-panel" action="{{ url_for('contact') }}" method="post">
+      <label>Name*<input name="name" required /></label>
+      <label>Email*<input type="email" name="email" required /></label>
+      <label>Phone<input name="phone" /></label>
+      <label>Company<input name="company" /></label>
+      <label>Message*<textarea name="message" rows="4" required></textarea></label>
+      <button type="submit" class="btn-primary">Submit Inquiry</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
